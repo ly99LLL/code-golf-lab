@@ -1,0 +1,76 @@
+/* This component also sits inside the pre-existing two-column desktop hero. */
+.spotShow{width:100%;min-width:0;position:relative;isolation:isolate;--spot-accent:#087966}
+.spotWindow{display:grid;position:relative;grid-template-columns:minmax(0,1fr);overflow:hidden;isolation:isolate;touch-action:pan-y pinch-zoom;border-radius:17px;background:#102e2c;user-select:none;-webkit-user-select:none}
+.spotPanel{position:relative;min-width:0;grid-area:1/1;visibility:hidden;pointer-events:none;backface-visibility:hidden}
+.spotPanel.spotSelected{visibility:visible;pointer-events:auto}
+.spotPanel :focus-visible{outline-offset:-4px;outline-color:#ffdda1}
+.spotPanel>.heroPhone,.spotPanel>.showcase,.spotIllustrated{border-radius:0}
+.spotPanel>.heroPhone{height:100%;min-height:clamp(164px,47vw,265px)}
+.spotPanel>.showcase{width:100%}
+.spotIllustrated{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;height:100%;min-height:clamp(164px,47vw,265px);background:linear-gradient(115deg,#122e2a 34%,#165d50);color:#fffcf0;text-align:left;text-decoration:none}
+.spotIllustrated.spot-go{background:linear-gradient(115deg,#152c29 29%,#304438)}
+.spotIllustrated.spot-language{background:linear-gradient(110deg,#152c2c 18%,#21524a)}
+.spotIllustrated.spot-speech{background:linear-gradient(100deg,#132c31 20%,#224f57)}
+.spotIllustrated.spot-vision{background:linear-gradient(110deg,#202f29 15%,#425639)}
+.spotIllustrated::before{position:absolute;inset:0;content:"";z-index:-2;opacity:.38;background-image:linear-gradient(#cdfad322 1px,transparent 1px),linear-gradient(90deg,#cdfad322 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(95deg,transparent 27%,#000)}
+.spotCopy{z-index:1;padding-left:clamp(17px,5.1vw,40px);white-space:nowrap;pointer-events:none}
+.spotCopy h2{white-space:nowrap;text-wrap:nowrap;font-size:clamp(24px,6.7vw,37px);font-weight:680;margin:9px 0 14px;line-height:1.19;letter-spacing:-.045em;color:#fffcf4}
+.spotTag,.spotGo{display:flex;align-items:center;gap:6px}
+.spotTag{color:#d0e6dc;font-size:12px;line-height:1.35;font-weight:500}
+.spotTag i{height:7px;width:7px;background:#ff9c5a;border-radius:2px}
+.spotGo{padding:4px 13px;gap:10px;width:max-content;font-size:13px;line-height:1.3;min-height:35px;color:#182a25;border-radius:30px;background:#fff8e8;font-weight:680}
+.spotGo span{font-size:18px;transition:transform .25s}
+.spotIllustrated:hover .spotGo span{transform:translateX(3px)}
+.spotArt{display:block;pointer-events:none;position:absolute;width:55%;height:93%;right:-1%;top:4%;overflow:visible;z-index:-1}
+.spotControls{display:flex;justify-content:space-between;align-items:center;gap:9px;height:38px;margin:3px 0 0;color:#355c52}
+.spotControls[hidden]{display:none}
+.spotControls button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit;margin:0;padding:0;min-height:36px;touch-action:manipulation;position:relative;display:flex;align-items:center;justify-content:center}
+.spotCount{min-width:48px;font:600 12px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.spotPips{display:flex;align-items:center;flex:1;max-width:310px}
+.spotJump{flex:1;min-width:23px}
+.spotDash,.spotJump::before{position:absolute;left:3px;right:3px;height:4px;border-radius:4px;background:#ccd6cd}
+.spotJump::before{content:""}
+.spotJump .spotDash{visibility:hidden;background:var(--spot-accent);transform-origin:left}
+.spotJump[aria-pressed=true]::before{background:#83bcae}
+.spotJump[aria-pressed=true] .spotDash{visibility:visible}
+.spotJump:hover::before{background:#6fa397}
+.spotPause{width:38px;flex:none}
+.spotPause::before{content:"";box-sizing:border-box;width:11px;height:13px;border:solid currentColor;border-width:0 4px;border-radius:1px}
+.spotPause.spotPlay::before{width:0;height:0;border-color:transparent transparent transparent currentColor;border-width:7px 0 7px 12px;border-radius:0}
+.spotPause:hover{background:#e1e9db;border-radius:50%}
+.spotA11y{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.spotShow:not(.spotLarge)+.pickHeading{margin-top:6px}
+.spotLarge .spotWindow{border-radius:14px}
+.spotLarge .spotCopy{padding-left:6%}
+.spotLarge .spotCopy h2{font-size:clamp(26px,3.1vw,43px);margin:17px 0 28px}
+.spotLarge .spotGo{padding:10px 17px;font-size:15px}
+.spotLarge .spotTag{font-size:15px}
+.spotLarge .spotArt{right:0}
+@media(min-width:700px){
+ .spotShow:not(.spotLarge) .spotIllustrated,.spotPanel>.heroPhone{min-height:248px}
+ .spotShow:not(.spotLarge) .spotCopy h2{font-size:38px;margin:14px 0 21px}
+ .spotShow:not(.spotLarge) .spotGo{font-size:15px;padding:8px 16px}
+}
+@media(max-width:360px){
+ .spotCopy{padding-left:15px}
+ .spotCopy h2{font-size:22px}
+ .spotTag{font-size:11px}
+ .spotControls{gap:5px}
+ .spotArt{right:-3%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .spotRunning .spotSelected .inkLine{stroke-dasharray:1;animation:spotWrite 3s ease-in-out infinite}
+ .spotRunning .spotSelected .ampBar{animation:spotVox .87s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+ .spotRunning .spotSelected .paperFall{animation:spotNote 3s ease-in-out infinite}
+ .spotRunning .spotSelected .paper1{animation-delay:-1s}
+ .spotRunning .spotSelected .paper2{animation-delay:-2s}
+ .spotRunning .spotSelected .eyeFrame{animation:spotScan 4.7s ease-in-out infinite}
+ .spotRunning .spotSelected .goMove{animation:spotStone 3.3s ease-out infinite}
+ .spotRunning .spotSelected .orangeStick{transform-origin:100px 71px;animation:spotSpin 5s linear infinite}
+}
+@keyframes spotWrite{0%,7%{stroke-dashoffset:1}56%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes spotVox{0%{transform:scaleY(.42)}58%{transform:scaleY(1)}100%{transform:scaleY(.68)}}
+@keyframes spotNote{50%{transform:translate(4px,-4px)}}
+@keyframes spotScan{0%,15%,100%{transform:translateX(0)}45%,72%{transform:translateX(75px)}}
+@keyframes spotStone{0%,8%{opacity:0;transform:translateY(-17px)}18%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes spotSpin{to{transform:rotate(360deg)}}

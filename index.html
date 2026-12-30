@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="description" content="把短得像乱码的程序拆开，动手试试手写数字、语音、图像取块和机械手回放。从随机字符开始，亲自训练 57 个字符。附实验记录、作者和原作链接。">
+<link rel="canonical" href="https://ly99lll.github.io/code-golf-lab/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://ly99lll.github.io/code-golf-lab/">
+<meta property="og:title" content="乱码实验室 · 把“乱码”跑起来">
+<meta property="og:description" content="从 57 个随机字符开始，看看短程序怎么学会认数字。还可以录一句英语、拆一张照片、慢放机械手转笔。">
+<meta property="og:image" content="https://ly99lll.github.io/code-golf-lab/assets/preview.png">
+<meta property="og:image:alt" content="乱码实验室首页与手绘的机械手转笔图示">
+<meta name="twitter:card" content="summary_large_image">
+<title>乱码实验室 · 把“乱码”跑起来</title>
+<link rel="icon" href="web/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/spotlight.css">
+<link rel="stylesheet" href="web/site.css">
+<script src="web/spotlight.js" defer></script>
+<script src="web/site.js" defer></script>
+</head>
+<body>
+<a href="#content" class="skip">跳到正文</a>
+<header class="top"><div class="wrap bar">
+ <a href="#home" class="wordmark"><img width="28" height="28" src="web/mark.svg" alt=""><strong>乱码实验室</strong></a>
+ <nav aria-label="主导航"><a href="#home">实验</a><a href="#notes">原理与验证</a><a href="#credits">制作与致谢</a></nav>
+ <a class="repo" href="https://github.com/ly99LLL/code-golf-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源码，新窗口打开"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub ↗</span></a>
+</div></header>
+<main class="wrap" id="content" tabindex="-1">
+ <section id="home" aria-label="实验首页">
+  <div class="hero">
+   <div class="intro">
+    <div class="kicker">互动研究 <i></i> 浏览器实验室</div>
+    <h1>把<span>“乱码”</span><br>跑起来<span>。</span></h1>
+    <p>为什么几个字符就能代表一组权重？从头训练一串字符，再写个数字，看看它能不能认出来。</p>
+    <div class="actions"><a class="button" href="#digits">写一个数字 <span>→</span></a><a class="textlink" href="#search">搜 57 个字符 →</a></div>
+   </div>
+   <div id="spotSlot"></div>
+  </div>
+  <div class="sectionHead"><h2>六个主题</h2><div class="meta">4 项可试玩　·　2 项看原作 ↗</div></div>
+  <div class="tiles" id="topics"></div>
+  <a class="noteLink" href="#search"><span class="codeBlock" aria-hidden="true">57</span><span><b>57 个字符是怎么找出来的？</b><small>从随机字符开始，换一位，看一次得分。</small></span><span>→</span></a>
+  <div class="under"><a href="#notes">原理、测试与局限 →</a><a href="#credits">谁做了什么 →</a></div>
+  <noscript>请启用 JavaScript 进行实验。<a href="https://github.com/ly99LLL/code-golf-lab">查看源码与出处</a></noscript>
+ </section>
+ <section id="lesson" hidden>
+  <div class="crumb"><a href="#home">← 全部主题</a><span id="sectionId"></span><a href="#credits" id="sourceLink">出处与致谢 ↗</a></div>
+  <div class="opening"><h1 id="pageTitle"></h1><p id="pageLead"></p></div>
+  <div id="activeLab" aria-busy="false"></div>
+  <div class="under" id="nextLinks"></div>
+ </section>
+ <div class="shareWrap">
+  <div><b>把这一页发给朋友</b><small>链接只打开页面，不含你的笔迹、录音或图片。</small></div>
+  <button id="copyPage" class="plain" type="button">复制本页链接</button>
+  <div id="shareMsg" role="status" hidden></div>
+ </div>
+</main>
+<footer class="wrap foot"><span>ly99LLL　/　AI 辅助制作</span><a href="#credits">作者、来源与许可</a><a href="https://github.com/ly99LLL/code-golf-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+</body>
+</html>

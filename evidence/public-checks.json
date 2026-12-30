@@ -1,0 +1,93 @@
+{
+  "speech": {
+    "recordings": [
+      "stop",
+      "up"
+    ],
+    "pair": [
+      {
+        "from": 480,
+        "to": 11040,
+        "start": 0
+      },
+      {
+        "from": 27520,
+        "to": 33120,
+        "start": 17760
+      }
+    ],
+    "rate": 16000
+  },
+  "patches": {
+    "scales": 9,
+    "cases": 51300
+  },
+  "motion": {
+    "frames": 6702,
+    "clips": 10
+  },
+  "ink": {
+    "test": 3498,
+    "zero": 363,
+    "stats": [
+      {
+        "name": "light",
+        "raw": 2114,
+        "fit": 3457,
+        "zero": 363
+      },
+      {
+        "name": "wide",
+        "raw": 2196,
+        "fit": 3458,
+        "zero": 363
+      },
+      {
+        "name": "both",
+        "raw": 2192,
+        "fit": 3460,
+        "zero": 363
+      }
+    ]
+  },
+  "search": {
+    "seed": 57,
+    "training": 6246,
+    "validation": 1248,
+    "test": 3498,
+    "result": [
+      {
+        "rule": "int64",
+        "rounds": 12,
+        "initial": 176,
+        "validation": 751,
+        "step": 12,
+        "test": 2298
+      },
+      {
+        "rule": "int32",
+        "rounds": 12,
+        "initial": 118,
+        "validation": 682,
+        "step": 12,
+        "test": 2027
+      },
+      {
+        "rule": "real",
+        "rounds": 12,
+        "initial": 130,
+        "validation": 130,
+        "step": 12,
+        "test": 363
+      },
+      {
+        "rule": "int64",
+        "rounds": 152,
+        "initial": 176,
+        "validation": 968,
+        "step": 137,
+        "test": 2731
+      }
+    ]
+  }
+}

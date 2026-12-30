@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bin binary
+*.f32 binary
+*.wasm binary
+*.wav binary
+*.png binary

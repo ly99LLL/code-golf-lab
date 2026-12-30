@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+data/
+commands-cache/
+sound/
+*-model/
+*.npz
+*.pt
+*.tar.gz
+*.zip
+*.onnx
+*.i16
+.env*
+.DS_Store
+Thumbs.db

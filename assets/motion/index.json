@@ -1,0 +1,65 @@
+{
+  "step": 0.02,
+  "clips": [
+    {
+      "id": "clip_001",
+      "frames": 471,
+      "sha256": "dfce18e67484b9b02c6aad452e1c5f16d7f1b28ee20050ef4d956c605fa5ca47",
+      "source": "af52084440d535da078ca2fba88bf4ca55d710f78a4370735b7a9257d34ca1f9"
+    },
+    {
+      "id": "clip_002",
+      "frames": 880,
+      "sha256": "266b756c69002c556385ebde368fc5872de38d2dcab7e335f6854b82bfa314b8",
+      "source": "03772b73b8b5a5e408120ec72e69bef2ddca1dacd9984c955b1e7a2834b89d29"
+    },
+    {
+      "id": "clip_004",
+      "frames": 675,
+      "sha256": "07c1f4fcc406054c315603b4e47af33ca87709a90f57dfe985c1d872a02a8de8",
+      "source": "695c8121881f82e9fb7fe832ebd33e6e429be98445407de43ee6fed1668e3e74"
+    },
+    {
+      "id": "clip_005",
+      "frames": 645,
+      "sha256": "c4c339d0290c577cfc46b540dbaa42e29230c28771f82941a6c761cd71554d08",
+      "source": "f5917ed1c46542a81c64862007a08ca74e7f020d7e09bd34dbffee8ebc6a4494"
+    },
+    {
+      "id": "clip_006",
+      "frames": 703,
+      "sha256": "b4b7b21cdba83abd705a5a30e045899299dbefaf424972089c6add60e4b11d10",
+      "source": "58507f66ed9979cea51e900806751ec04de4c6e4e8117f36a84597ebc84af1b7"
+    },
+    {
+      "id": "clip_007",
+      "frames": 643,
+      "sha256": "e8694242c5cb29e380e6c242fc41b52d76c0616018ab479180a3f1cd6bcda1f6",
+      "source": "81beecb8d02515697621090656b5a928d9ccf4161be227758265c5b0c1666933"
+    },
+    {
+      "id": "clip_008",
+      "frames": 666,
+      "sha256": "c600216b8def1752bd39da8ae1b97c25eddc85bc43af514c729d874f82b9637d",
+      "source": "798a976623f8198be5ab01caa781b3773f600e71cf055db17d4afba4cfdffca2"
+    },
+    {
+      "id": "clip_009",
+      "frames": 673,
+      "sha256": "9e3d41f3ce0c4b8cce4b11768a5f902c070482cb4852377c4d9012999d9ea439",
+      "source": "854da645b7f186cb09e607d1a8114c3cdc0a9af90d4b29890ab631febd8e150e"
+    },
+    {
+      "id": "clip_010",
+      "frames": 666,
+      "sha256": "cf7294570d856531fdaee7ccc870956a7fa76ca7ab3077df82f1c4f500bd04cc",
+      "source": "c5d64c72c6856f2c7d9f1ac510f41f5ede7bd0076ab75862651a9dcdc1e96c57"
+    },
+    {
+      "id": "clip_011",
+      "frames": 680,
+      "sha256": "e812c5c5ecee4cf5ddca0d93299d535bb127700ff2dad19e02aa9beec93ce08b",
+      "source": "ba9efda842e3a56a5347324aa170247c893c2898f9c0382850c867154b7d5af4"
+    }
+  ]
+}
