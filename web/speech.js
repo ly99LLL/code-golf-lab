@@ -17,6 +17,7 @@ labs.speech=async({view,signal})=>{
   <div class="actions"><button id="record" class="button">开始录音</button><button class="plain" id="cancelMic" hidden>取消</button><button id="openAudio" class="plain">选择音频</button><input type="file" accept="audio/*,.wav" hidden id="audioFile"></div>
   <p id="micMsg" role="status" class="caption"></p><meter id="meter" hidden min="0" max="1" value="0" aria-label="当前音量"></meter>
   <div class="actions"><button class="plain" id="useStop">试听 stop</button><button class="plain" id="useUp">试听 up</button><button class="plain" id="usePair">两段人声</button></div>
+  <div class="speechNow" id="speechNow" hidden><span>本次判断</span><output id="fastWord"></output></div>
   <div id="audioPanel" hidden>
    <div class="between"><b id="clipName"></b><span class="mono" id="duration"></span></div>
    <canvas id="waveform" width="940" height="208" aria-label="绿色区域是检测出的人声，橙框为当前选段。可点选位置"></canvas>
@@ -26,6 +27,12 @@ labs.speech=async({view,signal})=>{
    <div class="actions" id="segments"></div>
    <div class="actions"><button id="playCut" class="button">回听选段</button><button id="playAll" class="plain">完整回放</button><button id="saveWav" class="plain">保存 WAV</button></div>
    <p class="caption" id="listening" role="status"></p>
+   <figure class="spectrum">
+    <div class="between"><b>模型看到的声音</b><small>100 × 48</small></div>
+    <canvas width="100" height="48" id="melCanvas" role="img" aria-label="选段的标准化时频特征，时间从左到右，频率从下到上"></canvas>
+    <p>从左到右是这一秒。上方是高频，下方是低频。橙色越亮，表示归一化后的值越高。</p>
+    <p id="cutAnswer"></p>
+   </figure>
   </div>
   <p class="caption">可说 yes、no、up、down、left、right、on、off、stop、go。也可导入音频，推荐 WAV。</p>
   </div>
@@ -34,7 +41,10 @@ labs.speech=async({view,signal})=>{
    <div class="dataList" id="voiceScores"></div>
    <p class="caption">数字是模型原始分数，可能为负。最高分代表首选。两个候选接近时，建议先回听这次选段。</p>
   </div></div>
-  <article class="read"><h2>怎么确认它听到的是哪一声？</h2>
+  <article class="read"><h2>电脑怎么从声音里找到一个词？</h2>
+    <p>上面的波形适合看声音有多响，时频图则把声音拆成不同频率。分类器每隔 10 毫秒取一个约 25 毫秒的短片，把各频率的能量汇总成 48 个频带，取对数并归一化。一秒会得到 100 列。上面的小图直接使用了分类器的这一步计算结果。</p>
+    <p>试着轮流播放 stop 和 up，留意开头的高频区域。stop 里的 /s/ 往往有一段持续的高频声，up 的开头以元音为主。网络从整张图里寻找时间和频率的组合。它只能在 10 个指令、静音和其他词之间选择，不能转写长句。</p>
+    <h2>怎么确认它听到的是哪一声？</h2>
    <p>试试“两段人声”。点绿色标出的前后两段，再点“回听选段”。橙框和右侧判断使用同一段样本。开始下一次录音时，网页先清除旧分数，迟到的回调只有在录音编号仍然有效时才能显示。</p>
    <h2>找出人声与听懂单词，是两件事</h2>
    <p>Silero VAD 先估计哪些时段像人声，再结合音量变化找边界，尽量保留容易被切掉的轻辅音。录音默认选择最后一段，文件默认选择第一段。分类器单独读取 16 kHz 单声道的一秒音频，不足一秒时末尾补零。有噪声、发音变化或连续说话都可能让它出错。</p>
@@ -47,10 +57,11 @@ labs.speech=async({view,signal})=>{
   const live=id=>!signal.aborted&&revision===id;
   function silence(){
     if(!player)return;
-    player.audio.pause();player.audio.removeAttribute('src');URL.revokeObjectURL(player.url);player=null;
+    player.stop();player=null;
   }
   function reset(){
     revision++;silence();current=null;
+    $('speechNow').hidden=true;put('fastWord','');
     $('audioPanel').hidden=true;$('voiceScores').replaceChildren();
     put('listening','');put('word','–');put('audioStamp','正在等待本次输入');
     return revision;
@@ -103,13 +114,25 @@ labs.speech=async({view,signal})=>{
     range.value=c.start;
     const when=secs(c.start)+' – '+secs(end)+' 秒';
     const mute=!c.part.some(v=>v!==0);
+    $('speechNow').hidden=false;put('fastWord',mute?'静音':names[r.best]);
     put('interval',when);put('word',mute?'静音':names[r.best]);put('audioStamp',c.label+' · '+when);
     if(mute)$('voiceScores').replaceChildren(node('p','这段的采样值全为零，请检查麦克风或换个位置。','caption'));
     else scoreRows($('voiceScores'),r.scores,names,12);
+    const mel=$('melCanvas').getContext('2d'),pixels=mel.createImageData(100,48);
+    for(let t=0;t<100;t++)for(let k=0;k<48;k++){
+      const v=clamp((r.features[t*48+k]+1.1)/3.4,0,1);
+      const i=((47-k)*100+t)*4;
+      pixels.data[i]=15+240*v**1.5;
+      pixels.data[i+1]=42+152*v;
+      pixels.data[i+2]=39+53*Math.sin(v*Math.PI);
+      pixels.data[i+3]=255;
+    }
+    mel.putImageData(pixels,0,0);
+    put('cutAnswer','选段 '+when+' · 判断为 '+(mute?'静音':names[r.best]));
     draw();
     selectOne($('segments'),'data-from',String(c.start));
   }
-  async function show(id,audio,label,recorded=false,autoplay=false){
+  async function show(id,audio,label,recorded=false,autoplay=false,example=null){
     if(!live(id))return;
     if(!audio?.length)throw Error('没收到声音，请再录一次。');
     status('正在定位人声…');
@@ -119,7 +142,7 @@ labs.speech=async({view,signal})=>{
       probs.push(detector.push(audio.subarray(i,i+512)));
     }
     const regions=voiceRegions(audio,probs);
-    current={id,audio,label,regions};
+    current={id,audio,label,regions,example};
     $('audioPanel').hidden=false;put('clipName',label);put('duration',secs(audio.length)+' 秒');
     range.max=Math.max(0,audio.length-rate);range.disabled=audio.length<=rate;
     $('segments').replaceChildren();
@@ -135,13 +158,14 @@ labs.speech=async({view,signal})=>{
   }
   function play(full){
     if(!current)return;
-    const c=current,raw=labWave(full?c.audio:c.part);
-    silence();const url=URL.createObjectURL(new Blob([raw],{type:'audio/wav'}));
-    const audio=new Audio(url),handle=player={audio,url};
-    const report=msg=>{if(handle===player&&live(c.id)){silence();put('listening',msg);}};
-    audio.onended=()=>report('已播完。');audio.onerror=()=>report('此浏览器无法播放 WAV，可以先保存。');
+    const c=current;
+    silence();
     put('listening',full?'正在播放完整声音…':'正在播放当前选段…');
-    audio.play().catch(()=>report('播放受到浏览器限制，请点“回听选段”或保存 WAV。'));
+    const handle=player=playClip(c.example,full?c.audio:c.part,failed=>{
+      if(handle!==player||!live(c.id))return;
+      player=null;
+      put('listening',failed?'浏览器限制了播放。可点“保存 WAV”后收听。':'已播完。');
+    });
   }
   $('playCut').onclick=()=>play(false);$('playAll').onclick=()=>play(true);
   $('saveWav').onclick=()=>{
@@ -158,7 +182,8 @@ labs.speech=async({view,signal})=>{
       const list=await Promise.all(tags.map(async tag=>readOfflineWave(await bytes('assets/audio/'+tag+'.wav',signal))));
       let a=list[0];
       if(list.length>1){a=new Float32Array(2*rate+6000);a.set(list[0]);a.set(list[1],rate+6000);}
-      await show(id,a,'公开录音 · '+tags.join(' / '),false,auto);
+      await show(id,a,'公开录音 · '+tags.join(' / '),false,auto,
+        tags.length===1?'assets/audio/'+tags[0]+'.wav':null);
     }catch(e){if(live(id))status('示例打开失败。'+e.message);}
   }
   $('useStop').onclick=()=>demo(['stop']);$('useUp').onclick=()=>demo(['up']);$('usePair').onclick=()=>demo(['stop','up']);
@@ -220,7 +245,7 @@ function push(c,buffer){
       c.source=c.audio.createMediaStreamSource(stream);
       if(c.audio.audioWorklet&&window.AudioWorkletNode){
         try{
-          await c.audio.audioWorklet.addModule('web/recorder.js');
+          await c.audio.audioWorklet.addModule(moduleURL('recorder'));
           if(!live(id))return;
           c.tap=new AudioWorkletNode(c.audio,'lab-capture');
           c.tap.port.onmessage=e=>{if(e.data==='end')finish(c);else push(c,e.data);};

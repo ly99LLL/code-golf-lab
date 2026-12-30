@@ -1,18 +1,19 @@
-# 乱码实验室
+# 乱码实验室 · 原理与试玩
 
-**[打开网页版，直接试玩 →](https://ly99lll.github.io/code-golf-lab/)**　·　[原理与验证](https://ly99lll.github.io/code-golf-lab/#notes)　·　[制作与致谢](CREDITS.md)　·　[复测指南](REPRODUCE.md)
+**[打开网页版，直接试玩 →](https://ly99lll.github.io/code-golf-lab/)**　·　[读懂原理](https://ly99lll.github.io/code-golf-lab/#notes)　·　[直接试写](https://ly99lll.github.io/code-golf-lab/#digits)　·　[语音识别](https://ly99lll.github.io/code-golf-lab/#speech)　·　[制作与致谢](CREDITS.md)　·　[复测指南](REPRODUCE.md)
 
-为什么一串看起来毫无意义的字符，竟能认出手写数字？我把这个问题做成了一组能在浏览器里反复试、改和核对结果的实验。先写一个 0，再换一个模型。也可以从随机字符开始，亲自搜出一组能用的权重。
+同一张手写的 0，把第 13 个字符从 B 换成 4 或 Q，模型就会猜成 6 或 8。为什么？在首页点这三个字符，跟着一格墨迹看权重如何变成分数。还可以用自己的笔迹或一秒英语口令试试模型。
 
 [![网页预览，点击进入乱码实验室](assets/preview.png)](https://ly99lll.github.io/code-golf-lab/)
 
-手机和电脑使用同一网址。首页六个主题自动横向轮播，也可以左右滑动、点进度条、用方向键或暂停。系统开启减少动态效果时默认暂停。每页底部都能复制当前链接。
+手机和电脑使用同一网址。把 [https://ly99lll.github.io/code-golf-lab/](https://ly99lll.github.io/code-golf-lab/) 发给朋友即可。每页底部可以复制当前页链接，也能下载约 8 MB 的单文件离线版。六个主题可左右滑动或用方向键切换，开启减少动态效果时轮播默认暂停。
 
-## 先玩这三步
+## 从首页开始
 
-1. [写一个数字](https://ly99lll.github.io/code-golf-lab/#digits)。选择轻量版，在默认的实写样本上关掉“自动居中”，观察 0 如何变成 6，再打开看它变回来。
-2. [搜索 57 个字符](https://ly99lll.github.io/code-golf-lab/#search)。保留种子 57，分别试“普通乘方”和“64 位整数回绕”。用生成的字符串在画板上认数字。
-3. [拖动一个字符](https://ly99lll.github.io/code-golf-lab/#notes)。看十个权重如何一起改变，再读为什么字符短、运行快和识别准是三个不同的问题。
+1. **[读懂原理](https://ly99lll.github.io/code-golf-lab/#notes)**。用第 13 位字符对应的橙框追踪墨量、权重和分数，拖动滑块回看真实的 152 轮搜索记录。
+2. **[直接试玩](https://ly99lll.github.io/code-golf-lab/#digits)**。打开手写画板，直接写一个数字。也可以先选轻量版，关掉默认示例的“自动居中”，看 0 怎样变成 6，再打开看它变回来。
+3. **[语音识别](https://ly99lll.github.io/code-golf-lab/#speech)**。首页能直接试听 stop，不需要申请麦克风。进入语音实验可换成 up，看时频图与判断一起变化，或者自己开始、结束和回听录音。
+4. **[复现首页字符](https://ly99lll.github.io/code-golf-lab/#search)**。点击同名按钮，在本机按同一种子从头搜索 57 个字符。程序结束后会逐位核对。也可以单独比较普通乘方、32 位和 64 位回绕。
 
 ## 六个主题与公开范围
 
@@ -45,19 +46,22 @@
 
 ## 本地运行
 
-静态网站，浏览器端没有 npm 依赖。仓库已经包含运行所需的 WebAssembly、模型和可再分发的示例。在项目根目录启动本机服务即可。
+**[单文件离线版](https://ly99lll.github.io/code-golf-lab/offline.html)** 可直接保存并用浏览器打开。官方源码仓库里对应的文件是 `offline.html`。所有站内讲解、四项实验及字符搜索均可断网使用。语种和围棋的原作入口仍需联网。部分浏览器限制离线播放，遇到提示时可以保存 WAV 原声，语音识别仍能运行。文件预览器可能禁用脚本，遇到这种情况可以打开上方在线链接。
+
+网页版是静态网站，浏览器端没有 npm 依赖。仓库已经包含运行所需的 WebAssembly、模型和可再分发的示例。在项目根目录启动本机服务即可。
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 [本机网页](http://127.0.0.1:8000/)。浏览器需支持 JavaScript 和 WebAssembly。麦克风需要 HTTPS 或本机地址并授权，也可直接选示例。仓库版会按需读取各实验文件，请通过 HTTP 服务访问。
+打开 [本机网页](http://127.0.0.1:8000/)。浏览器需支持 JavaScript 和 WebAssembly。麦克风需要 HTTPS 或本机地址并授权，也可直接选示例。需要在本地修改或调试网页版时，请通过上面的 HTTP 服务打开 `index.html`。
 
 ```sh
 node tests/verify.cjs
+python tools/offline.py --check
 ```
 
-这条命令使用本地资源核对搜索、手写、语音、取块和所有动作帧。可选训练、完整语音集和浏览器测试见[复测指南](REPRODUCE.md)。
+第一条命令使用本地资源核对搜索、手写、语音、取块和所有动作帧。第二条确认离线文件与当前网页源码一致。可选训练、完整语音集和浏览器测试见[复测指南](REPRODUCE.md)。
 
 ## 制作、隐私与许可
 

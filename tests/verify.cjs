@@ -6,6 +6,7 @@ const {createHash}=require('node:crypto');
 const {rasterInk,makeInk,openTraces,pairInk,exampleStroke}=require('../web/ink.js');
 const {makeCommands,readOfflineWave,analyseVoice}=require('../web/acoustics.js');
 const {searchModel}=require('../web/search-worker.js');
+const {lessonSample}=require('../tools/exhibit.cjs');
 const {inkFeatures,inkKey}=require('../web/features.js');
 const {patchLayout,patchBox,coverPatch,windowScales}=require('../web/patch.js');
 const {decodePose,tipDistance}=require('../web/hand-view.js');
@@ -76,6 +77,7 @@ async function search(){
     assert.equal(line.length,full?153:13);
     assert.equal(line[0].hits,initial);
     assert.equal(best.hits,hits);assert.equal(best.step,step);
+    if(full)assert.deepEqual(lessonSample(best,line),require('../web/lesson-data.js'));
     for(const row of line){
       assert.equal(row.key.length,57);
       for(const c of row.key)assert.ok(c>=' '&&c<='~'&&![34,92].includes(c.charCodeAt(0)));

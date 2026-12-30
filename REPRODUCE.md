@@ -22,6 +22,20 @@ node tests/verify.cjs
 
 这些是可运行的回归检查与性质检查，覆盖范围见源码。它们不能证明所有可能输入都正确。
 
+## 首页实例与单文件的生成
+
+网页和单文件共用 `index.html`、`web/` 下的脚本与样式以及 `assets/` 下的许可资源。在仓库根目录执行下列命令。
+
+```sh
+node tools/exhibit.cjs
+python tools/offline.py
+python tools/offline.py --check
+```
+
+第一条从种子 57 重新跑 152 轮，导出选中的参数串、153 个记录点（含起点）、测试样本 1403 的像素和 stop 的 40 段波形峰值。该示例在训练结束后才挑选，用来展示改一个字符可能改变结论。用 B、4、Q 三个字符替换第 13 位时，对这张图的预测依次为 0、6、8。全程第 115 轮的 987 分高于最终使用的 968 分。第 115 轮不在事先限定的最后 17 个候选之内。换一个样本或随机种子时，答案可能完全不同。
+
+后两条用 Python 标准库生成并核对 `offline.html`。发布时请在修改页面或声明后重新生成该文件。打包器只读指定的程序、模型、示例、动作和许可清单，不会读取本项目之外的研究材料。
+
 ## 用浏览器检查交互
 
 使用 Python 3.11 或更新版本。从仓库根目录运行以下命令，最后一条会启动服务器。
@@ -37,13 +51,14 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 python tests/browser.py --width 390
 python tests/browser.py --width 320 --browser webkit
+python tests/browser.py offline.html --width 375 --browser webkit
 python tests/browser.py --width 1366 --motion
 python tests/browser.py https://ly99lll.github.io/code-golf-lab/ --width 390
 ```
 
 `--motion` 会观察一次完整轮播，其他测试模拟系统减少动态效果。装有 Chrome 时也可传 `--browser chrome`。测试会拦下一个先发的示例请求，让它晚于下一次选择返回。Chromium 还会用两个独立的合成媒体流，依次播放真实的 stop 和 up，测试清空旧分数、结束、取消及关闭音轨。测试不用设备麦克风。手机尺寸模拟不能替代所有机型的真机测试。
 
-测试同时检查排版宽度、原作入口、当前页面状态和站内请求。在页面内部切换时，资源应只从本网站读取。
+测试还会检查窄屏首页标题与两个主要按钮是否可见，试听是否能实际播放一秒，画板是否接收新笔迹，93 个字符的分数表是否与首页一致，以及重新搜索得到的 57 位是否完全相同。传入离线文件时会禁用网络并检查是否没有 HTTP 请求。在页面内部切换时，资源应只从本网站读取。个别 Windows WebKit 测试引擎缺少 Web Audio 且无法播放文件内嵌的声音。这种情况下，离线测试会明确报告限制，并核对可保存的 WAV 与原声逐字节相同。在线测试仍要求实际播完一秒。
 
 ## 字符搜索怎样计分
 

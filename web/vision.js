@@ -20,7 +20,9 @@ labs.vision=async({view,signal})=>{
     <div class="overlap"><b>12 / 16</b><small>平移一格时重叠的格子</small></div>
     <p class="caption">金色实线框是这一块，青色虚线框是相邻的块。右图的点用更大的间隔观察背景。靠近边界时，一些采样点会重合。</p>
   </div></div>
-  <article class="read"><h2>有了一个格子，为什么还要看周围？</h2>
+  <article class="read"><h2>两个框为什么要叠在一起？</h2>
+   <p>金框每行 4 格，共 4 行。点“下一格”后，新窗口会沿用原来的 3 列，只多看右边的 1 列。所以 16 格中有 12 格位置相同。若每格的颜色或边缘已经算过并且与窗口位置无关，就能直接复用。这个比例只表示取样位置的重合程度，不能直接换算成整个识别程序的加速倍数。</p>
+   <h2>有了一个格子，为什么还要看周围？</h2>
    <p>猫眼里的一小块黄褐色也可能来自一片树叶。观察附近的纹路和边缘，可以把局部放回它所在的环境。两个视图分别表示密集取样和更宽的取样范围。画面是对应区域的放大图，真实特征还会统计颜色和边缘方向。</p>
    <h2>窗口小一点，看到的是什么？</h2>
    <p>试着把短边从 36 px 切换到 480 px。前者的一个窗口覆盖原图短边的三分之一，后者只覆盖四十分之一。打开“预览遮挡”后，金框对应区域会换成照片的平均颜色，原文件保持不变。换几个位置，观察不同线索消失后你还能否认出照片。</p>
@@ -41,7 +43,7 @@ labs.vision=async({view,signal})=>{
       ctx.fillStyle='rgb('+average.join(',')+')';ctx.fillRect(area.x,area.y,area.r-area.x,area.b-area.y);
     }
     mask.setAttribute('aria-pressed',String(masked));mask.textContent=masked?'恢复金框':'预览遮挡';
-    put('maskWhat',(masked?'已用平均颜色遮住 ':'金框对应原图 ')+(area.r-area.x)+' × '+(area.b-area.y)+' 像素。'+(masked?'右侧细节保留遮挡前的内容。':''));
+    put('maskWhat',(masked?'已用平均颜色遮住 ':'金框对应原图 ')+(area.r-area.x)+' × '+(area.b-area.y)+' 像素。'+(masked?'两张细节图仍保留遮挡前的内容。':''));
   }
   function move(x,y){if(pos)paint(pos.cx+pos.d*x,pos.cy+pos.d*y);}
   async function load(src,key){
@@ -66,7 +68,7 @@ labs.vision=async({view,signal})=>{
     }catch{if(token===serial&&!signal.aborted)put('photoMsg','图片读取失败，请改用 JPEG 或 PNG 文件。');}
     finally{if(local)URL.revokeObjectURL(url);}
   }
-  const sample=k=>load('assets/photos/'+k+'.png',k);
+  const sample=k=>load(resourceURL('assets/photos/'+k+'.png','image/png'),k);
   for(const b of $$('[data-pic]'))b.onclick=()=>sample(b.dataset.pic);
   $('openPhoto').onclick=()=>$('imageFile').click();
   $('takePhoto').onclick=()=>$('imageCamera').click();

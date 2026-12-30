@@ -45,6 +45,12 @@
 
 本仓库保留从 Speech Commands 测试包取得的 [CC BY 4.0 全文](licenses/CC-BY-4.0.txt)。再分发资料时请随附相应署名、来源、许可及变更说明。引用项目或使用其数据不表示原作者为本网站背书。
 
+## 首页示例与单文件版
+
+`web/lesson-data.js` 中的手写 0 是上表 UCI 数位笔测试集里索引为 1403 的轨迹，经居中、等比例缩放、重绘为 28 × 28 像素得到。试听按钮的波形来自同表 Speech Commands 的 stop 样本，按 40 段提取峰值并缩放。两项均保留 [CC BY 4.0](licenses/CC-BY-4.0.txt)。首页旋转插图、示例讲解、分数表、交互曲线、搜索得到的字符与成绩，以及站点预览由本项目生成。
+
+`offline.html` 是上述站内程序和可分发资源的单文件版，另附本清单和许可文本。两项原作入口只保留链接。本项目自制部分的 MIT 许可不会改变第三方资料的原有许可。
+
 ## 模型训练中还使用了哪些数据
 
 - `assets/ink/ink.bin` 与 `inkd.bin` 是本项目从头训练后量化导出的模型。除 UCI 轨迹和自行生成的合成笔迹外，还使用了 [Keras 提供的 MNIST](https://keras.io/api/datasets/mnist/) 训练部分。MNIST 源自 NIST，由 Yann LeCun、Corinna Cortes 等整理。仓库不附其原图或标签。

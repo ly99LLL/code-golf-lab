@@ -12,6 +12,8 @@ labs.search=async({view,signal})=>{
      <pre id="shortKey">开始后会显示 57 个字符。橙色代表本轮换掉的字符。</pre></div>
     <progress id="steps" max="12" value="0"></progress>
     <p id="trainingMessage" class="caption" role="status">快速搜索 12 轮。浏览器用 6,246 份实写笔迹拟合，再用另外 1,248 份笔迹验证。</p>
+    <button class="textlink" id="fastCase" type="button">复现首页字符 · 152 轮 →</button>
+    <p id="caseRep" class="caption" role="status">固定种子 57 与 64 位规则，重新搜索后与首页的原串逐位核对。</p>
     <div id="compareRuns" hidden><h3>本次打开时的记录</h3></div>
    </section>
    ${paperHTML}</div>
@@ -45,9 +47,10 @@ labs.search=async({view,signal})=>{
     put('answerName','57 字符的判断');
     const r=inkKey(img,key,method);
     return r||{best:'–',hint:'请先搜索出一组字符'};
-  });paper.real(13);
+  });paper.real(study.id);
   function stop(){
     worker?.terminate();worker=null;ticket++;
+    $('fastCase').disabled=false;put('caseRep','');
     put('train',key?'再搜一次':'开始搜索');
     for(const id of ['rule','seed','newSeed'])$(id).disabled=false;
     $('fullSearch').disabled=$('rule').value!=='0';
@@ -70,6 +73,9 @@ labs.search=async({view,signal})=>{
     if(worker){stop();put('trainingMessage','已停止，保留最后一次完成的判断。');return;}
     if(!$('seed').value||!$('seed').reportValidity())return;
     const full=$('fullSearch').checked,seed=+$('seed').value,rule=+$('rule').value;
+    $('fastCase').disabled=true;
+    put('caseRep',full&&seed===57?'正在复现首页的 57 个字符…':'');
+    $('inspectIndex').value=13;
     method=rule;key='';paper.render();
     put('train','停止搜索');put('copyKey','复制字符');$('copyKey').disabled=true;
     put('shortKey','正在准备搜索…');put('trainingMessage','在本机计算…');
@@ -78,7 +84,7 @@ labs.search=async({view,signal})=>{
     const stamp=++ticket;
     const failure=msg=>{if(stamp===ticket){stop();put('trainingMessage',msg);}};
     try{
-      const w=worker=new Worker('web/search-worker.js');
+      const w=worker=new Worker(moduleURL('search-worker'));
       w.onerror=()=>failure('这个浏览器无法启动搜索线程。');
       w.onmessage=({data:m})=>{
         if(stamp!==ticket)return;
@@ -86,6 +92,8 @@ labs.search=async({view,signal})=>{
         if(m.step){$('steps').value=m.step.step;render(m.step);}
         if(m.best){
           render(m.best,true);stop();
+          if(full&&seed===57)put('caseRep',m.best.key===study.key?
+            '核对通过，57 位全部相同。首页的 B 在第 13 位。':'这次结果与首页原串有差别，可核对浏览器和计算环境。');
           const list=$('compareRuns');list.hidden=false;
           const rec=node('p',(['64 位','32 位','普通乘方'][rule])+' · 种子 '+seed+' · '+(full?152:12)+' 轮 · '+fmt(m.best.hits)+' / 1,248');
           list.children[0].after(rec);if(list.children.length>7)list.lastChild.remove();
@@ -93,6 +101,11 @@ labs.search=async({view,signal})=>{
       };
       w.postMessage({wasm,data,cfg:{full,seed,rule,start:11,n:2048,warm:100,total:136,m0:.38,end:.07,temp:.003,keep:.15}});
     }catch(e){failure(e.message);}
+  };
+  $('fastCase').onclick=()=>{
+    if(worker)return;
+    $('seed').value='57';$('rule').value='0';$('rule').onchange();$('fullSearch').checked=true;
+    $('normalize').checked=true;paper.real(study.id);$('train').click();
   };
   inspect();signal.addEventListener('abort',()=>{ticket++;worker?.terminate();paper.cancel();},{once:true});
 };

@@ -91,6 +91,8 @@ labs.digits=async({view,signal})=>{
     <hr><a class="textlink" href="#search">试试只用 57 个字符做判断 →</a>
   </div></div>
   <article class="read">
+   <h2>现在换了哪一种识别方法？</h2>
+   <p>首页把手写图分成 56 格，一个格子只保留一个平均数。这里的卷积网络会把一个小窗口扫过图片，在不同位置寻找相似的边缘。后面的层再组合这些边缘，识别弧线、封闭的圈和交叉处。十个候选中，网络选原始分数最高的一个。首页那套字符模型按最低分选，两种分数不能混用。</p>
    <h2>为什么会把 0 当成 6 或 8？</h2>
    <p>点“换个 0”，关掉自动居中，观察绿色小图。圈很小或偏下时，几个像素就能改变形状。上边的收笔可能像 6 的钩子，交叠处可能像 8 的腰。自动居中会先按比例放大或缩小原始轨迹，再用统一的笔宽重画。它保留宽高比，也保留交叉处。</p>
    <p>“换个 0”选用了轻量版在原位置误判成 6 或 8 的 24 份笔迹。它们适合演示同一条笔迹前后的变化。完整测试用上全部 3,498 份，包含 363 个零。</p>
@@ -120,7 +122,7 @@ labs.digits=async({view,signal})=>{
     put('checkHint','点击复测，对比全部测试笔迹居中前后的结果。');paper.render();
   }
   for(const button of $$('[data-net]'))button.onclick=()=>choose(+button.dataset.net);
-  choose(mode);paper.real(13);
+  choose(mode);paper.real(study.id);
   function seek(different){
     $('normalize').checked=true;
     for(let i=0;i<n;i++){

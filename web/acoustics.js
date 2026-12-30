@@ -20,7 +20,9 @@ function makeCommands(weights,fast,portable){
       if(!Number.isFinite(scores[i]))throw Error('没有得到有效分数');
       if(scores[i]>scores[best])best=i;
     }
-    return {scores,best};
+    api.spectrum();
+    const features=Float32Array.from(new Float32Array(heap,api.features(),4800));
+    return {scores,best,features};
   };
 }
 

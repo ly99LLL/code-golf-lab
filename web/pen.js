@@ -1,6 +1,6 @@
 'use strict';
 labs.pen=async({view,signal})=>{
-  const manifest=await fetch('assets/motion/index.json',{signal}).then(r=>r.json());
+  const manifest=JSON.parse(new TextDecoder().decode(await bytes('assets/motion/index.json',signal)));
   if(signal.aborted)return;
   const fingers=['拇指','食指','中指','无名指','小指'];
   view.innerHTML=`<div class="board penLab">
@@ -27,7 +27,7 @@ labs.pen=async({view,signal})=>{
    </div>
    <article class="read">
     <h2>为什么转笔值得研究？</h2>
-    <p>手指要先让笔离开一侧，再及时在另一侧接住。太早夹紧会阻碍转动，太晚可能失去支撑。慢放时盯住笔的白色一端，观察它越过手指的时间。拖动视角可以分清画面里的交叉与空间里的靠近。</p>
+    <p>一根笔同时受重力和几根手指的作用。要转起来，手指要在离开笔中心的地方推一下，让笔获得转动。转过一段后，另一根手指要及时接住，再准备下一次发力。太早夹紧会阻碍转动，太晚可能失去支撑。慢放时盯住笔的白色一端，观察它越过手指的时间。拖动视角可以分清画面里的交叉与空间里的靠近。</p>
     <h2>365 字节说的是哪一部分？</h2>
     <p>在<a href="${original}/unitree"${linkOut}>翁家翌的接笔转笔实验</a>中，控制程序先读取一次来笔信息，再选择由八个手势组成的循环。22 个关节乘以 8 个手势，得到 176 个目标值。把它们量化，用字符表示，再循环调用，就不用逐帧保存整分钟的动作。365 字节只计算那段控制程序，物理引擎、机械手和评测器另计。</p>
     <p>上面的回放读取宇树公开的参考轨迹。本站没有运行那段 365 字节程序，也没有据此计算它能连续转多少圈。要了解接笔条件、成功标准和粗笔对照，可以直接查看<a href="${original.replace("/tree/","/blob/")}/unitree/README.md"${linkOut}>原作说明</a>。</p>

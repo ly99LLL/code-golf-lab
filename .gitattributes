@@ -4,3 +4,5 @@
 *.wasm binary
 *.wav binary
 *.png binary
+offline.html -diff linguist-generated=true
+web/lesson-data.js linguist-generated=true
